@@ -1,0 +1,211 @@
+<div class="min-h-screen bg-gray-50 text-gray-900 pb-12" data-controller="modal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Header Section -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <div class="text-xs font-semibold tracking-wider text-gray-500 uppercase mb-1">Panel Główny</div>
+        <h1 class="text-4xl font-bold text-gray-900">Cześć, <span class="text-indigo-600"><%= current_user.email.split('@').first.capitalize %>!</span> 👋</h1>
+        <p class="text-gray-500 mt-2">Gdzie poniesie Cię dzisiaj wyobraźnia?</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "group flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 bg-white hover:bg-gray-50 transition-colors shadow-sm" do %>
+          <span class="text-sm font-medium text-gray-700 group-hover:text-gray-900">Wyloguj</span>
+          <svg class="h-4 w-4 text-gray-400 group-hover:text-gray-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+          </svg>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <!-- Planned Trips -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-gray-900/5 relative overflow-hidden group hover:ring-indigo-600/20 transition-all">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-sm font-medium text-gray-500">Zaplanowane podróże</p>
+            <p class="text-4xl font-bold mt-2 text-gray-900"><%= @total_trips %></p>
+          </div>
+          <div class="h-10 w-10 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 00-1.883 2.542l.857 6a2.25 2.25 0 002.227 1.932H19.05a2.25 2.25 0 002.227-1.932l.857-6a2.25 2.25 0 00-1.883-2.542m-16.5 0V6A2.25 2.25 0 016 3.75h3.879a1.5 1.5 0 011.06.44l2.122 2.12a1.5 1.5 0 001.06.44H18A2.25 2.25 0 0120.25 9v.776" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Favorite Destination -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-gray-900/5 relative overflow-hidden group hover:ring-purple-600/20 transition-all">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-sm font-medium text-gray-500">Ulubiony kierunek</p>
+            <p class="text-2xl font-bold mt-2 text-gray-900 truncate max-w-[150px]"><%= @favorite_destination %> 🍕</p>
+          </div>
+          <div class="h-10 w-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600">
+             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+             </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Trip -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-gray-900/5 relative overflow-hidden group hover:ring-green-600/20 transition-all">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-sm font-medium text-gray-500">Nadchodząca podróż</p>
+            <% if @next_trip %>
+              <p class="text-xl font-bold mt-2 text-gray-900"><%= @next_trip.destination %></p>
+              <p class="text-xs text-gray-500 mt-1"><%= l @next_trip.start_date, format: :short %></p>
+            <% else %>
+              <p class="text-xl font-bold mt-2 text-gray-900">Brak planów</p>
+              <p class="text-xs text-gray-500 mt-1">--</p>
+            <% end %>
+          </div>
+          <div class="h-10 w-10 bg-green-50 rounded-lg flex items-center justify-center text-green-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0h18M5.25 12h13.5h-13.5zm1.5 5.25l.008-.008m.008.008c-.005.004-.01.008-.01.013a.235.235 0 00.02.01l.015-.008m0 0l.008-.008m-.008.008c-.005.004-.01.008-.01.013a.235.235 0 00.02.01l.015-.008M9 12h.75" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mb-12">
+      <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-gray-900">
+        <span>🚀</span> Szybkie akcje
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <button data-action="click->modal#open" class="group relative overflow-hidden bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl p-8 hover:scale-[1.02] transition-transform duration-300 shadow-md ring-1 ring-gray-900/5 text-left w-full cursor-pointer">
+          <div class="relative z-10">
+            <div class="bg-white/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+              <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-white">Stwórz nową podróż</h3>
+            <p class="text-indigo-100 mt-2 text-sm">Kliknij, aby dodać cel, daty i liczbę osób.</p>
+          </div>
+          <!-- Decorative circle -->
+          <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl group-hover:bg-white/20 transition-colors"></div>
+        </button>
+
+        <%= link_to discover_path, class: "bg-white rounded-2xl p-8 shadow-sm ring-1 ring-gray-900/5 flex flex-col justify-center items-start hover:bg-purple-50 hover:ring-purple-600/20 transition-all cursor-pointer" do %>
+           <div class="bg-purple-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+              <svg class="h-6 w-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+              </svg>
+           </div>
+           <h3 class="text-xl font-bold text-gray-900">Odkrywaj</h3>
+           <p class="text-gray-500 mt-2 text-sm">Zobacz polecane plany podróży innych użytkowników.</p>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- My Trips -->
+    <div>
+      <h2 class="text-xl font-bold mb-4 text-gray-900">Moje podróże</h2>
+      
+      <% if @trips.any? %>
+        <div class="bg-white rounded-2xl shadow-sm ring-1 ring-gray-900/5 overflow-hidden">
+          <div class="overflow-x-auto">
+             <table class="w-full text-left">
+               <thead class="bg-gray-50 text-xs uppercase text-gray-500 font-medium">
+                 <tr>
+                   <th class="px-6 py-4">Kierunek</th>
+                   <th class="px-6 py-4">Daty</th>
+                   <th class="px-6 py-4">Budżet</th>
+                   <th class="px-6 py-4 text-right">Akcje</th>
+                 </tr>
+               </thead>
+               <tbody class="divide-y divide-gray-200">
+                 <% @trips.each do |trip| %>
+                   <tr class="hover:bg-gray-50 transition-colors">
+                     <td class="px-6 py-4 font-semibold text-gray-900"><%= link_to trip.destination, trip, class: "hover:text-indigo-600" %></td>
+                     <td class="px-6 py-4 text-gray-500 text-sm">
+                       <% if trip.start_date %>
+                         <%= l trip.start_date %> - <%= l trip.end_date %>
+                       <% end %>
+                     </td>
+                     <td class="px-6 py-4 text-green-600 font-medium font-mono text-sm"><%= number_to_currency(trip.budget, unit: "PLN", format: "%n %u") %></td>
+                     <td class="px-6 py-4 text-right flex justify-end gap-3">
+                       <%= link_to "Szczegóły", trip, class: "text-sm text-indigo-600 hover:text-indigo-900 font-medium" %>
+                       <%= button_to "Usuń", trip, method: :delete, class: "text-red-600 hover:text-red-900 bg-transparent border-0 cursor-pointer text-sm font-medium" %>
+                     </td>
+                   </tr>
+                 <% end %>
+               </tbody>
+             </table>
+          </div>
+        </div>
+      <% else %>
+         <div class="bg-white rounded-2xl shadow-sm ring-1 ring-gray-900/5 p-12 text-center">
+            <p class="text-gray-500 mb-6">Brak podróży. Dodaj pierwszą!</p>
+            <button data-action="click->modal#open" class="px-6 py-2 rounded-full bg-indigo-600 text-white hover:bg-indigo-500 transition-colors text-sm font-medium shadow-sm">Dodaj podróż</button>
+         </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Modal Overlay (Dark Theme for visual pop) -->
+  <div data-modal-target="dialog" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+      <div class="bg-[#1e293b] border border-gray-700 rounded-2xl w-full max-w-md p-6 shadow-2xl relative animate-in fade-in zoom-in duration-300">
+        <button data-action="click->modal#close" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <h2 class="text-2xl font-bold mb-1 flex items-center gap-2 text-white">
+          <svg class="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          Nowa Przygoda
+        </h2>
+        <p class="text-gray-400 text-sm mb-6">Wprowadź szczegóły swojej nowej podróży.</p>
+
+        <%= form_with(model: Trip.new, local: false, data: { modal_target: "form", action: "turbo:submit-end->modal#handleSuccess" }, class: "space-y-4") do |form| %>
+          
+          <div>
+            <label class="text-xs text-gray-400 uppercase font-bold">Cel podróży</label>
+            <div class="relative">
+              <div class="absolute left-3 top-3 w-5 h-5 text-gray-500">
+                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                 </svg>
+              </div>
+              <%= form.text_field :destination, placeholder: "Np. Paryż, Francja", required: true, class: "w-full mt-1 bg-[#0f172a] border border-gray-700 rounded-lg pl-10 pr-4 py-3 focus:border-blue-500 outline-none text-white placeholder-gray-600 focus:ring-1 focus:ring-blue-500" %>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-gray-400 uppercase font-bold">Od</label>
+              <%= form.date_field :start_date, min: Date.today, class: "w-full mt-1 bg-[#0f172a] border border-gray-700 rounded-lg px-4 py-3 focus:border-blue-500 outline-none text-white text-sm focus:ring-1 focus:ring-blue-500" %>
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 uppercase font-bold">Do</label>
+              <%= form.date_field :end_date, min: Date.today, class: "w-full mt-1 bg-[#0f172a] border border-gray-700 rounded-lg px-4 py-3 focus:border-blue-500 outline-none text-white text-sm focus:ring-1 focus:ring-blue-500" %>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-gray-400 uppercase font-bold">Liczba osób</label>
+            <div class="relative">
+              <div class="absolute left-3 top-3 w-5 h-5 text-gray-500">
+                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                 </svg>
+              </div>
+              <%= form.number_field :people_count, value: 1, min: 1, class: "w-full mt-1 bg-[#0f172a] border border-gray-700 rounded-lg pl-10 pr-4 py-3 focus:border-blue-500 outline-none text-white focus:ring-1 focus:ring-blue-500" %>
+            </div>
+          </div>
+
+          <%= form.submit "Utwórz Podróż ->", class: "w-full py-3 mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:scale-[1.02] rounded-lg font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 cursor-pointer border-0" %>
+        <% end %>
+      </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html class="h-full bg-white">
+  <head>
+    <title><%= content_for(:title) || "Planer Wakacji" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Planer Wakacji">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="h-full bg-gray-50 antialiased">
+    <header class="absolute inset-x-0 top-0 z-50 pointer-events-none">
+      <nav class="flex items-center justify-between p-6 lg:px-8" aria-label="Global">
+        <div class="flex lg:flex-1 pointer-events-auto">
+          <a href="/" class="-m-1.5 p-1.5">
+            <span class="sr-only">Planer Wakacji</span>
+            <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-violet-500">Planer Wakacji</span>
+          </a>
+        </div>
+        <% unless controller_name == "trips" && (action_name == "index" || action_name == "show") %>
+          <div class="hidden lg:flex lg:gap-x-12 pointer-events-auto">
+            <%= link_to "Start", root_path, class: "text-sm font-semibold leading-6 text-gray-900" %>
+            <%= link_to "Moje wycieczki", trips_path, class: "text-sm font-semibold leading-6 text-gray-900" %>
+            <%= link_to "Odkrywaj", discover_path, class: "text-sm font-semibold leading-6 text-indigo-600" %>
+          </div>
+          <div class="hidden lg:flex lg:flex-1 lg:justify-end gap-x-6 pointer-events-auto">
+            <% if user_signed_in? %>
+              <span class="text-sm font-semibold leading-6 text-gray-900">Witaj, <%= current_user.email %></span>
+              <%= link_to "Wyloguj się", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-sm font-semibold leading-6 text-indigo-600" %>
+            <% else %>
+              <%= link_to "Zaloguj się", new_user_session_path, class: "text-sm font-semibold leading-6 text-gray-900" %>
+              <%= link_to "Zarejestruj się", new_user_registration_path, class: "text-sm font-semibold leading-6 text-gray-900" %>
+            <% end %>
+          </div>
+        <% end %>
+      </nav>
+    </header>
+
+    <main class="isolate">
+      <%= yield %>
+    </main>
+  </body>
+</html>

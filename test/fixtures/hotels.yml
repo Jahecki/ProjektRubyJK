@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  trip: one
+  name: MyString
+  address: MyString
+  price_per_night: 9.99
+  check_in: 2026-01-21
+  check_out: 2026-01-21
+
+two:
+  trip: two
+  name: MyString
+  address: MyString
+  price_per_night: 9.99
+  check_in: 2026-01-21
+  check_out: 2026-01-21

@@ -1,0 +1,95 @@
+<div class="min-h-screen bg-gray-50 -m-8 p-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 mb-2">
+        🚀 Odkrywaj
+      </h1>
+      <p class="text-gray-600">Zobacz polecane plany podróży od innych użytkowników</p>
+    </div>
+
+    <!-- Search and Sort Bar -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-8">
+      <%= form_with url: discover_path, method: :get, class: "flex flex-col md:flex-row gap-4" do |f| %>
+        <div class="flex-grow">
+          <%= f.text_field :query, 
+              value: params[:query], 
+              placeholder: "Szukaj po miejscu (np. Paryż, Londyn...)", 
+              class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-gray-900" %>
+        </div>
+
+        <div class="flex gap-2">
+          <%= f.select :sort, 
+              options_for_select([['Najnowsze', ''], ['Najlepiej oceniane', 'rating']], params[:sort]),
+              {},
+              class: "px-4 py-2 border border-gray-300 rounded-lg bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-gray-900" %>
+          
+          <button type="submit" class="px-6 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors">
+            Szukaj
+          </button>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Trips Grid -->
+    <% if @trips.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @trips.each do |trip| %>
+          <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+            <!-- Trip Header -->
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 border-b border-gray-200">
+              <h3 class="text-xl font-bold text-gray-900 mb-1"><%= trip.destination %></h3>
+              <p class="text-sm text-gray-600">
+                📅 <%= l(trip.start_date, format: :short) %> - <%= l(trip.end_date, format: :short) %>
+              </p>
+            </div>
+
+            <!-- Trip Info -->
+            <div class="p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <div class="flex items-center gap-1">
+                  <% 5.times do |i| %>
+                    <% if i < trip.average_rating.floor %>
+                      <span class="text-yellow-500">★</span>
+                    <% elsif i < trip.average_rating && trip.average_rating % 1 >= 0.5 %>
+                      <span class="text-yellow-500">⯨</span>
+                    <% else %>
+                      <span class="text-gray-300">★</span>
+                    <% end %>
+                  <% end %>
+                </div>
+                <span class="text-sm text-gray-600">
+                  <%= trip.average_rating.round(1) %> 
+                  (<%= trip.reviews.count %> <%= trip.reviews.count == 1 ? 'recenzja' : 'recenzji' %>)
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between text-sm text-gray-600 mb-4">
+                <span>👥 <%= trip.people_count %> osób</span>
+                <span>🌍 <%= (@trip.end_date - @trip.start_date).to_i + 1 rescue '?' %> dni</span>
+              </div>
+
+              <div class="flex gap-2">
+                <%= link_to "Zobacz szczegóły", trip_path(trip), class: "flex-grow px-4 py-2 bg-gray-100 text-gray-900 font-semibold rounded-lg hover:bg-gray-200 transition-colors text-center text-sm" %>
+                <%= button_to "Kopiuj", clone_trip_path(trip), method: :post, class: "px-4 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors text-sm" %>
+              </div>
+            </div>
+
+            <!-- Author -->
+            <div class="px-4 py-3 bg-gray-50 border-t border-gray-200">
+              <p class="text-xs text-gray-500">Autor: <%= trip.user.email.split('@').first %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-16">
+        <div class="text-6xl mb-4">🔍</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Brak wyników</h3>
+        <p class="text-gray-600">Nie znaleźliśmy żadnych publicznych wycieczek.<% if params[:query].present? %> Spróbuj innego wyszukiwania.<% end %></p>
+      </div>
+    <% end %>
+
+  </div>
+</div>

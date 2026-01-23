@@ -1,0 +1,61 @@
+<div class="space-y-6">
+  <h3 class="text-xl font-bold text-gray-900">🗓 Plan Dnia</h3>
+
+  <% if activities_by_date.any? %>
+    <% activities_by_date.each do |date, activities| %>
+      <div class="mb-8">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="bg-indigo-100 px-4 py-2 rounded-lg">
+            <p class="text-sm font-bold text-indigo-700"><%= l(date, format: :long) %></p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute left-5 top-0 bottom-0 w-0.5 bg-gradient-to-b from-indigo-200 to-transparent"></div>
+
+          <div class="space-y-6 pl-12">
+            <% activities.each do |activity| %>
+              <div class="relative group animate-in fade-in slide-in-from-left duration-300">
+                <div class="absolute -left-12 top-2 w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg">
+                  <span class="text-white text-xs font-bold"><%= activity.time.strftime('%H:%M') %></span>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md transition-all duration-200">
+                  <div class="flex justify-between items-start gap-4">
+                    <div class="flex-grow">
+                      <h4 class="font-bold text-gray-900 mb-1"><%= activity.name %></h4>
+                      <p class="text-sm text-gray-600 mb-3"><%= activity.description %></p>
+                      <div class="flex items-center gap-4 text-xs text-gray-500">
+                        <span class="flex items-center gap-1">
+                          <span>🕒</span>
+                          <%= activity.time.strftime('%H:%M') %>
+                        </span>
+                        <span class="flex items-center gap-1">
+                          <span>💰</span>
+                          <%= number_to_currency(activity.cost, unit: "PLN", format: "%n %u") %>
+                        </span>
+                      </div>
+                    </div>
+                    <%= button_to trip_activity_path(trip, activity), method: :delete, class: "text-red-500 hover:text-red-700 bg-transparent border-0 cursor-pointer" do %>
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="text-center py-16 border-2 border-dashed border-gray-200 rounded-2xl">
+      <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+      </svg>
+      <p class="text-gray-400 font-medium">Brak zaplanowanych aktywności</p>
+      <p class="text-gray-300 text-sm mt-1">Dodaj pierwszą aktywność powyżej</p>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,26 @@
+<div id="<%= dom_id trip %>" class="relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-900/5 transition-all duration-200 hover:shadow-lg hover:-translate-y-1">
+  <div class="h-48 bg-gradient-to-br from-purple-500 to-indigo-600 sm:h-56 flex items-center justify-center text-white text-4xl font-bold opacity-90">
+    <%= trip.destination[0].upcase %>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <div class="flex-1">
+      <h3 class="text-xl font-semibold leading-6 text-gray-900">
+        <%= link_to trip.destination, trip %>
+      </h3>
+      <div class="mt-4 flex items-center gap-x-4 text-xs">
+        <div class="text-gray-500">
+          <% if trip.start_date && trip.end_date %>
+            <%= l(trip.start_date) %> - <%= l(trip.end_date) %>
+          <% end %>
+        </div>
+      </div>
+      <p class="mt-4 text-sm leading-6 text-gray-600">
+        Budżet: <span class="font-medium text-green-600"><%= number_to_currency(trip.budget, unit: "PLN", format: "%n %u") %></span>
+      </p>
+    </div>
+    <div class="mt-6 flex items-center justify-between border-t border-gray-100 pt-4">
+      <%= link_to "Edytuj", edit_trip_path(trip), class: "text-sm font-semibold text-indigo-600 hover:text-indigo-500" %>
+      <%= button_to "Usuń", trip, method: :delete, class: "text-sm font-semibold text-red-600 hover:text-red-500 bg-transparent border-0 cursor-pointer" %>
+    </div>
+  </div>
+</div>

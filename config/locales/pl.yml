@@ -1,0 +1,49 @@
+pl:
+  activerecord:
+    models:
+      trip: "Wycieczka"
+    attributes:
+      trip:
+        destination: "Cel podróży"
+        start_date: "Data rozpoczęcia"
+        end_date: "Data zakończenia"
+        budget: "Budżet"
+  helpers:
+    submit:
+      create: "Utwórz %{model}"
+      update: "Zaktualizuj %{model}"
+      submit: "Zapisz %{model}"
+  
+  devise:
+    failure:
+      invalid: "Nieprawidłowy adres email lub hasło."
+      not_found_in_database: "Nieprawidłowy adres email lub hasło."
+      unauthenticated: "Musisz się zalogować lub zarejestrować."
+      already_authenticated: "Jesteś już zalogowany."
+      timeout: "Twoja sesja wygasła. Zaloguj się ponownie."
+    sessions:
+      signed_in: "Zalogowano pomyślnie."
+      signed_out: "Wylogowano pomyślnie."
+      already_signed_out: "Wylogowano pomyślnie."
+    passwords:
+      send_instructions: "Za chwilę otrzymasz email z instrukcją resetowania hasła."
+      updated: "Twoje hasło zostało zmienione. Jesteś już zalogowany."
+      updated_not_active: "Twoje hasło zostało zmienione pomyślnie."
+      send_paranoid_instructions: "Jeśli Twój adres email istnieje w naszej bazie, otrzymasz wiadomość z instrukcją odzyskania hasła."
+    registrations:
+      signed_up: "Witaj! Zarejestrowałeś się pomyślnie."
+      signed_up_but_unconfirmed: "Wiadomość z linkiem potwierdzającym została wysłana na Twój adres email."
+      updated: "Konto zostało zaktualizowane pomyślnie."
+      destroyed: "Konto zostało usunięte. Mam nadzieję, że wkrótce do nas wrócisz."
+    errors:
+      messages:
+        already_confirmed: "został już potwierdzony"
+        confirmation_period_expired: "musi zostać potwierdzony w ciągu %{period}, wyślij żądanie o nowy"
+        expired: "wygasł, wyślij zapytanie o nowy"
+        not_found: "nie znaleziono"
+        not_locked: "nie był zablokowany"
+        not_saved:
+          one: "1 błąd uniemożliwił zapisanie"
+          few: "%{count} błędy uniemożliwiły zapisanie"
+          many: "%{count} błędów uniemożliwiło zapisanie"
+          other: "%{count} bł błędów uniemożliwiło zapisanie"

@@ -1,0 +1,93 @@
+<div class="space-y-6">
+  <div>
+    <h3 class="text-2xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+      🗨 Opinie użytkowników
+    </h3>
+    <div class="flex items-center gap-2 mb-4">
+      <div class="flex items-center gap-1">
+        <% 5.times do |i| %>
+          <span class="text-yellow-500 text-2xl"><%= i < trip.average_rating.floor ? '★' : '☆' %></span>
+        <% end %>
+      </div>
+      <p class="text-2xl font-bold text-gray-900">
+        <%= trip.average_rating %> 
+        <span class="text-gray-400 font-normal text-base">(<%= reviews.count %> <%= reviews.count == 1 ? 'recenzja' : 'recenzji' %>)</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Review Form (if not owner and hasn't reviewed yet) -->
+  <% if trip.user != current_user && !user_review %>
+    <div class="bg-white border border-gray-200 rounded-2xl p-6 mb-6 shadow-sm">
+      <h4 class="text-lg font-bold text-gray-900 mb-4">Dodaj swoją recenzję</h4>
+      <%= form_with model: [trip, Review.new], local: true, class: "space-y-4" do |f| %>
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Ocena</label>
+          <div class="flex gap-1">
+            <% (1..5).each do |rating| %>
+              <%= f.radio_button :rating, rating, id: "rating_#{rating}", class: "hidden", required: true %>
+              <label for="rating_<%= rating %>" class="cursor-pointer text-4xl transition-all hover:scale-110" onclick="selectRating(<%= rating %>)">
+                <span class="star-icon" data-star="<%= rating %>">★</span>
+              </label>
+            <% end %>
+          </div>
+          <script>
+            function selectRating(rating) {
+              for (let i = 1; i <= 5; i++) {
+                const star = document.querySelector('[data-star="' + i + '"]');
+                if (star) {
+                  if (i <= rating) {
+                    star.style.color = '#eab308';
+                  } else {
+                    star.style.color = '#d1d5db';
+                  }
+                }
+              }
+            }
+          </script>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Komentarz (opcjonalny)</label>
+          <%= f.text_area :comment, rows: 4, placeholder: "Podziel się swoimi wrażeniami...", class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-gray-900" %>
+        </div>
+
+        <%= f.submit "Dodaj recenzję", class: "w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-6 rounded-lg transition-colors cursor-pointer border-0 shadow-sm" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <!-- Reviews List -->
+  <% if reviews.any? %>
+    <div class="space-y-4">
+      <% reviews.each do |review| %>
+        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="font-bold text-gray-900"><%= review.user.email.split('@').first.capitalize %></p>
+              <div class="flex items-center gap-1 mt-1">
+                <% review.rating.times do %>
+                  <span class="text-yellow-500">★</span>
+                <% end %>
+                <% (5 - review.rating).times do %>
+                  <span class="text-gray-300">★</span>
+                <% end %>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-gray-400"><%= l(review.created_at, format: :short) %></p>
+              <% if review.user == current_user %>
+                <%= button_to "Usuń", trip_review_path(trip, review), method: :delete, class: "text-xs text-red-500 hover:text-red-700 mt-1 bg-transparent border-0 cursor-pointer underline" %>
+              <% end %>
+            </div>
+          </div>
+          <% if review.comment.present? %>
+            <p class="text-gray-700 text-sm"><%= review.comment %></p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-center text-gray-400 py-8">Brak recenzji. Bądź pierwszy!</p>
+  <% end %>
+</div>
